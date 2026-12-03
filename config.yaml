@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://agentgateway.dev/schema/config
 #
 # TELE33776 Lab 17 starter config: open-source agentgateway v1.7.x (standalone binary)
-# Copy this file into YOUR lab repo, then edit everything marked TODO.
+# Copy this file into YOUR lab repo, then edit the marked sections.
 #
 # Run it with the secrets set in your shell first (never write them into this file).
 # scripts/start-gateway.sh sets SESSION_KEY and GITHUB_MCP_PAT, then runs
@@ -61,10 +61,10 @@ llm:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_CLAUDE_KEY
+      - keyHash: sha256:02a52712235a7924bd073dac01084706ffc127a68663081ae283c6c36bd4eded
         metadata:
           name: claude-code          # budgets require metadata.name
-          user: TODO_your_student_id
+          user: 991766187
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-usd
@@ -74,10 +74,10 @@ llm:
           window:
             rolling: 24h
           onBudgetExceeded: Block
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_PI_KEY
+      - keyHash: sha256:febe9f66d0044c083f05bb906f0e0d96f7db9de3c1d90fe81eb16cfbc6fbd0e6
         metadata:
           name: pi
-          user: TODO_your_student_id
+          user: 991766187
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-tokens
@@ -113,17 +113,17 @@ llm:
   - name: fast
     provider: ollama
     params:
-      model: qwen3:1.7b              # TODO: your small model
+      model: qwen3:1.7b
     defaults:                        # "prompt settings": used only when the client leaves them out
       temperature: 0.2
-      max_tokens: 1024
+      max_tokens: 2048
   - name: smart
     provider: ollama
     params:
-      model: qwen3:4b                # TODO: your larger model
+      model: qwen3:4b
     defaults:
       temperature: 0.2
-      max_tokens: 2048
+      max_tokens: 4096
 
 mcp:
   gateways: default
@@ -132,10 +132,10 @@ mcp:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_MCP_KEY
+      - keyHash: sha256:3df4defbf5477f0f9c711fe97993e8ee8110ff9525dddb4bb2294fd0ca116532
         metadata:
           name: mcp-client
-          user: TODO_your_student_id
+          user: 991766187
     # ...and the gateway, not the harness, holds the GitHub token.
     backendAuth:
       key:
